@@ -8,7 +8,7 @@ import {
     PageIntro,
     PrimaryLink,
     RowAction,
-    StatusText,
+    VisibilitySwitch,
 } from '@/components/admin/chrome';
 import { Pager } from '@/components/public/pager';
 import { useI18n } from '@/lib/i18n';
@@ -22,9 +22,11 @@ type Row = {
     sectorSlug: string | null;
     year: number;
     isPublished: boolean;
+    visibilityUrl: string;
     sector: string;
     showUrl: string;
     editUrl: string;
+    deleteUrl: string;
 };
 
 export default function AchievementIndex({
@@ -74,10 +76,9 @@ export default function AchievementIndex({
                         <DataCell>{item.sector || '—'}</DataCell>
                         <DataCell numeric>{item.year}</DataCell>
                         <DataCell>
-                            <StatusText
-                                on={item.isPublished}
-                                onLabel={t('visible')}
-                                offLabel={t('hidden')}
+                            <VisibilitySwitch
+                                published={item.isPublished}
+                                href={item.visibilityUrl}
                             />
                         </DataCell>
                         <ActionCell>
@@ -90,6 +91,11 @@ export default function AchievementIndex({
                                 kind="edit"
                                 href={item.editUrl}
                                 label={t('edit')}
+                            />
+                            <RowAction
+                                kind="delete"
+                                href={item.deleteUrl}
+                                label={t('delete')}
                             />
                         </ActionCell>
                     </DataRow>

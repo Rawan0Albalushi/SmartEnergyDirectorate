@@ -6,7 +6,10 @@ import {
     type FormEvent,
     type ReactNode,
 } from 'react';
-import { primaryButtonClass } from '@/components/admin/chrome';
+import {
+    DeleteConfirmDialog,
+    primaryButtonClass,
+} from '@/components/admin/chrome';
 import { useI18n } from '@/lib/i18n';
 
 export const fieldClass =
@@ -231,8 +234,8 @@ export function DeleteControl({ url }: { url: string }) {
     const { t } = useI18n();
     const [open, setOpen] = useState(false);
 
-    if (!open) {
-        return (
+    return (
+        <>
             <button
                 type="button"
                 className="ms-auto inline-flex min-h-11 cursor-pointer items-center text-sm text-[#9f2c22] underline-offset-4 hover:underline"
@@ -240,16 +243,11 @@ export function DeleteControl({ url }: { url: string }) {
             >
                 {t('delete')}
             </button>
-        );
-    }
-
-    return (
-        <button
-            type="button"
-            className="ms-auto inline-flex min-h-11 cursor-pointer items-center rounded-[6px] border border-[#e7c6c2] bg-[#fdf6f5] px-3 text-sm text-[#9f2c22]"
-            onClick={() => router.delete(url)}
-        >
-            {t('confirmDelete')}
-        </button>
+            <DeleteConfirmDialog
+                open={open}
+                onOpenChange={setOpen}
+                onConfirm={() => router.delete(url)}
+            />
+        </>
     );
 }

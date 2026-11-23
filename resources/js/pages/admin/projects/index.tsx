@@ -8,7 +8,7 @@ import {
     PageIntro,
     PrimaryLink,
     RowAction,
-    StatusText,
+    VisibilitySwitch,
 } from '@/components/admin/chrome';
 import { Pager } from '@/components/public/pager';
 import { label, useI18n } from '@/lib/i18n';
@@ -22,9 +22,11 @@ type Row = {
     year: number;
     status: string;
     isPublished: boolean;
+    visibilityUrl: string;
     sector: string;
     showUrl: string;
     editUrl: string;
+    deleteUrl: string;
 };
 
 export default function ProjectIndex({
@@ -76,10 +78,9 @@ export default function ProjectIndex({
                         <DataCell numeric>{project.year}</DataCell>
                         <DataCell>{label(locale, project.status)}</DataCell>
                         <DataCell>
-                            <StatusText
-                                on={project.isPublished}
-                                onLabel={t('visible')}
-                                offLabel={t('hidden')}
+                            <VisibilitySwitch
+                                published={project.isPublished}
+                                href={project.visibilityUrl}
                             />
                         </DataCell>
                         <ActionCell>
@@ -92,6 +93,11 @@ export default function ProjectIndex({
                                 kind="edit"
                                 href={project.editUrl}
                                 label={t('edit')}
+                            />
+                            <RowAction
+                                kind="delete"
+                                href={project.deleteUrl}
+                                label={t('delete')}
                             />
                         </ActionCell>
                     </DataRow>

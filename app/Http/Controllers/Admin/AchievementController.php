@@ -31,12 +31,20 @@ class AchievementController extends Controller
                 'sectorSlug' => $achievement->sector?->slug,
                 'year' => $achievement->year,
                 'isPublished' => $achievement->is_published,
+                'visibilityUrl' => route('admin.achievements.visibility.update', [
+                    'locale' => app()->getLocale(),
+                    'achievement' => $achievement,
+                ]),
                 'sector' => $achievement->sector?->localized('name') ?? '',
                 'showUrl' => route('admin.achievements.show', [
                     'locale' => app()->getLocale(),
                     'achievement' => $achievement,
                 ]),
                 'editUrl' => route('admin.achievements.edit', [
+                    'locale' => app()->getLocale(),
+                    'achievement' => $achievement,
+                ]),
+                'deleteUrl' => route('admin.achievements.destroy', [
                     'locale' => app()->getLocale(),
                     'achievement' => $achievement,
                 ]),

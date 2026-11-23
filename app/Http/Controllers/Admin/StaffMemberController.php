@@ -31,11 +31,19 @@ class StaffMemberController extends Controller
                 'department' => $member->department?->localized('name') ?? '',
                 'roster' => $member->roster->value,
                 'isPublished' => $member->is_published,
+                'visibilityUrl' => route('admin.staff.visibility.update', [
+                    'locale' => app()->getLocale(),
+                    'staffMember' => $member,
+                ]),
                 'showUrl' => route('admin.staff.show', [
                     'locale' => app()->getLocale(),
                     'staffMember' => $member,
                 ]),
                 'editUrl' => route('admin.staff.edit', [
+                    'locale' => app()->getLocale(),
+                    'staffMember' => $member,
+                ]),
+                'deleteUrl' => route('admin.staff.destroy', [
                     'locale' => app()->getLocale(),
                     'staffMember' => $member,
                 ]),

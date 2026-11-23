@@ -1,6 +1,9 @@
+import { usePage } from '@inertiajs/react';
+import { useLayoutEffect, useRef } from 'react';
 import { LocaleDocument } from '@/components/locale-document';
 import { SiteFooter } from '@/components/public/site-footer';
 import { SiteHeader } from '@/components/public/site-header';
+import { mountHorizon } from '@/lib/horizon';
 import { useI18n } from '@/lib/i18n';
 
 export default function PublicLayout({
@@ -9,9 +12,13 @@ export default function PublicLayout({
     children: React.ReactNode;
 }) {
     const { locale, t } = useI18n();
+    const { url } = usePage();
+    const rootRef = useRef<HTMLDivElement>(null);
+
+    useLayoutEffect(() => mountHorizon(rootRef.current), [url]);
 
     return (
-        <div className="min-h-dvh bg-paper text-ink">
+        <div ref={rootRef} className="min-h-dvh bg-paper text-ink">
             <LocaleDocument locale={locale} />
             <a
                 href="#main"

@@ -21,6 +21,7 @@ type Row = {
     lastError: string | null;
     showUrl: string;
     editUrl: string;
+    deleteUrl: string;
 };
 
 export default function SourceIndex({ sources }: { sources: Row[] }) {
@@ -88,6 +89,11 @@ export default function SourceIndex({ sources }: { sources: Row[] }) {
                                 kind="edit"
                                 href={source.editUrl}
                                 label={t('edit')}
+                            />
+                            <RowAction
+                                kind="delete"
+                                href={source.deleteUrl}
+                                label={t('delete')}
                             />
                         </ActionCell>
                     </DataRow>

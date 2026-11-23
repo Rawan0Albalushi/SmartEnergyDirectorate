@@ -35,6 +35,10 @@ class DepartmentController extends Controller
                         'locale' => app()->getLocale(),
                         'department' => $department,
                     ]),
+                    'deleteUrl' => route('admin.departments.destroy', [
+                        'locale' => app()->getLocale(),
+                        'department' => $department,
+                    ]),
                 ])
                 ->values(),
         ]);

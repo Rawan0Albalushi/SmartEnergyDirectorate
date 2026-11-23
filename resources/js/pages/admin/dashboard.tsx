@@ -20,6 +20,7 @@ type Pending = {
     sourceName: string | null;
     showUrl: string;
     editUrl: string;
+    deleteUrl: string;
     publishUrl: string;
     rejectUrl: string;
 };
@@ -150,6 +151,11 @@ export default function Dashboard({
                                 kind="edit"
                                 href={item.editUrl}
                                 label={t('edit')}
+                            />
+                            <RowAction
+                                kind="delete"
+                                href={item.deleteUrl}
+                                label={t('delete')}
                             />
                         </ActionCell>
                     </DataRow>

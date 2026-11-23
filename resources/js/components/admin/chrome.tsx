@@ -1,11 +1,19 @@
-import { Link, useForm } from '@inertiajs/react';
-import { Check, Eye, Pencil, X } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { Link, router, useForm } from '@inertiajs/react';
+import { Check, Eye, Pencil, Trash2, X } from 'lucide-react';
+import { type ReactNode, useState } from 'react';
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useI18n } from '@/lib/i18n';
 
 export const primaryButtonClass =
     'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[6px] bg-deep px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#164840] disabled:cursor-not-allowed disabled:opacity-60';
@@ -217,6 +225,101 @@ export function ActionCell({ children }: { children: ReactNode }) {
     );
 }
 
+export function VisibilitySwitch({
+    published,
+    href,
+}: {
+    published: boolean;
+    href: string;
+}) {
+    const { t } = useI18n();
+    const [processing, setProcessing] = useState(false);
+
+    function choose(next: boolean) {
+        if (next === published || processing) {
+            return;
+        }
+
+        setProcessing(true);
+        router.patch(
+            href,
+            { is_published: next ? 1 : 0 },
+            {
+                preserveScroll: true,
+                onFinish: () => setProcessing(false),
+            },
+        );
+    }
+
+    return (
+        <div
+            role="group"
+            aria-label={t('visibility')}
+            className="inline-flex rounded-[6px] border border-line bg-white p-0.5"
+        >
+            <VisibilityChoice
+                pressed={published}
+                disabled={processing}
+                tone="on"
+                onClick={() => choose(true)}
+            >
+                {t('visible')}
+            </VisibilityChoice>
+            <VisibilityChoice
+                pressed={!published}
+                disabled={processing}
+                tone="off"
+                onClick={() => choose(false)}
+            >
+                {t('hidden')}
+            </VisibilityChoice>
+        </div>
+    );
+}
+
+function VisibilityChoice({
+    pressed,
+    disabled,
+    tone,
+    onClick,
+    children,
+}: {
+    pressed: boolean;
+    disabled: boolean;
+    tone: 'on' | 'off';
+    onClick: () => void;
+    children: string;
+}) {
+    const selected =
+        tone === 'on' ? 'bg-[#e7f1ee] text-sea' : 'bg-[#eef2f0] text-ink';
+
+    return (
+        <button
+            type="button"
+            aria-pressed={pressed}
+            disabled={disabled}
+            onClick={onClick}
+            className={
+                pressed
+                    ? `inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[4px] px-2.5 text-sm transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 ${selected}`
+                    : 'inline-flex min-h-11 cursor-pointer items-center rounded-[4px] px-2.5 text-sm text-[#3e534c] transition-colors duration-150 hover:bg-[#f6faf8] disabled:cursor-not-allowed disabled:opacity-60'
+            }
+        >
+            {pressed ? (
+                <span
+                    className={
+                        tone === 'on'
+                            ? 'size-1.5 shrink-0 rounded-full bg-sea'
+                            : 'size-1.5 shrink-0 rounded-full bg-[#9aaba4]'
+                    }
+                    aria-hidden="true"
+                />
+            ) : null}
+            {children}
+        </button>
+    );
+}
+
 export function StatusText({
     on,
     onLabel,
@@ -252,6 +355,7 @@ const rowIcons = {
     edit: Pencil,
     publish: Check,
     reject: X,
+    delete: Trash2,
 } as const;
 
 const defaultActionClass =
@@ -266,7 +370,7 @@ export function RowAction({
     href,
     method = 'post',
 }: {
-    kind: 'view' | 'edit' | 'publish' | 'reject';
+    kind: 'view' | 'edit' | 'publish' | 'reject' | 'delete';
     label: string;
     href: string;
     method?: 'post' | 'delete';
@@ -285,8 +389,88 @@ export function RowAction({
         );
     }
 
+    if (kind === 'delete') {
+        return <DeleteRowAction href={href} label={label} />;
+    }
+
     return (
         <CommandAction href={href} method={method} label={label} kind={kind} />
+    );
+}
+
+export function DeleteConfirmDialog({
+    open,
+    onOpenChange,
+    onConfirm,
+    processing = false,
+}: {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    onConfirm: () => void;
+    processing?: boolean;
+}) {
+    const { t } = useI18n();
+
+    return (
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            <DialogContent className="gap-0 rounded-[8px] border-line bg-white p-0 shadow-[0_18px_40px_rgba(18,42,36,0.16)] sm:max-w-[26rem] [&>button.absolute]:hidden">
+                <div className="px-5 pt-5 pb-4 sm:px-6">
+                    <DialogTitle className="text-start text-lg font-medium tracking-[-0.02em] text-ink">
+                        {t('confirmDelete')}
+                    </DialogTitle>
+                    <DialogDescription className="mt-2 text-start text-sm leading-6 text-[#3e534c]">
+                        {t('deletePrompt')}
+                    </DialogDescription>
+                </div>
+                <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-4 sm:px-6">
+                    <DialogClose
+                        type="button"
+                        className="inline-flex min-h-11 cursor-pointer items-center rounded-[6px] px-3 text-sm text-[#3e534c] transition-colors duration-150 hover:bg-[#e7eeea] hover:text-ink"
+                    >
+                        {t('dismiss')}
+                    </DialogClose>
+                    <button
+                        type="button"
+                        disabled={processing}
+                        className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[6px] bg-[#9f2c22] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#871f18] disabled:cursor-not-allowed disabled:opacity-60"
+                        onClick={onConfirm}
+                    >
+                        {t('delete')}
+                    </button>
+                </div>
+            </DialogContent>
+        </Dialog>
+    );
+}
+
+function DeleteRowAction({ href, label }: { href: string; label: string }) {
+    const form = useForm({});
+    const [open, setOpen] = useState(false);
+
+    return (
+        <>
+            <ActionTip label={label}>
+                <button
+                    type="button"
+                    aria-label={label}
+                    className={dangerActionClass}
+                    onClick={() => setOpen(true)}
+                >
+                    <ActionIcon kind="delete" />
+                </button>
+            </ActionTip>
+            <DeleteConfirmDialog
+                open={open}
+                onOpenChange={setOpen}
+                processing={form.processing}
+                onConfirm={() =>
+                    form.delete(href, {
+                        preserveScroll: true,
+                        onFinish: () => setOpen(false),
+                    })
+                }
+            />
+        </>
     );
 }
 
@@ -342,7 +526,7 @@ function ActionTip({
 function ActionIcon({
     kind,
 }: {
-    kind: 'view' | 'edit' | 'publish' | 'reject';
+    kind: 'view' | 'edit' | 'publish' | 'reject' | 'delete';
 }) {
     const Icon = rowIcons[kind];
 

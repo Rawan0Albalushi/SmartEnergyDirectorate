@@ -731,6 +731,61 @@ html[dir='rtl'] .news-marquee {
     }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    [data-horizon-i='1'] {
+        --horizon-i: 1;
+    }
+
+    [data-horizon-i='2'] {
+        --horizon-i: 2;
+    }
+
+    [data-horizon-i='3'] {
+        --horizon-i: 3;
+    }
+
+    [data-horizon-i='4'] {
+        --horizon-i: 4;
+    }
+
+    [data-horizon-plate='wait'],
+    [data-horizon-plate='in'] {
+        -webkit-mask-image: linear-gradient(#000, #000);
+        mask-image: linear-gradient(#000, #000);
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: top;
+        mask-position: top;
+    }
+
+    [data-horizon-plate='wait'] {
+        -webkit-mask-size: 100% 0%;
+        mask-size: 100% 0%;
+    }
+
+    [data-horizon-plate='wait']:focus-within {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    [data-horizon-plate='in'] {
+        animation: horizon-open 640ms cubic-bezier(0.22, 0.7, 0.2, 1) both;
+        animation-delay: calc(var(--horizon-i, 0) * 55ms);
+    }
+}
+
+@keyframes horizon-open {
+    from {
+        -webkit-mask-size: 100% 0%;
+        mask-size: 100% 0%;
+    }
+
+    to {
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html:focus-within {
         scroll-behavior: auto;
@@ -747,5 +802,20 @@ html[dir='rtl'] .news-marquee {
     .portrait-card:hover,
     .portrait-card:focus-visible {
         transform: none;
+    }
+
+    [data-horizon-plate='wait'],
+    [data-horizon-plate='in'] {
+        -webkit-mask-image: none;
+        mask-image: none;
+        animation: none;
+    }
+}
+
+@media print {
+    [data-horizon-plate] {
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+        animation: none !important;
     }
 }

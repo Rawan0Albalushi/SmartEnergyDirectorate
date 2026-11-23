@@ -7,7 +7,7 @@ import {
     PageIntro,
     PrimaryLink,
     RowAction,
-    StatusText,
+    VisibilitySwitch,
 } from '@/components/admin/chrome';
 import { Pager } from '@/components/public/pager';
 import { formatNumber } from '@/lib/format';
@@ -21,9 +21,11 @@ type Row = {
     unit: string;
     period: string;
     isPublished: boolean;
+    visibilityUrl: string;
     sector: string;
     showUrl: string;
     editUrl: string;
+    deleteUrl: string;
 };
 
 export default function IndicatorIndex({
@@ -68,10 +70,9 @@ export default function IndicatorIndex({
                             {formatNumber(row.value, locale)} {row.unit}
                         </DataCell>
                         <DataCell>
-                            <StatusText
-                                on={row.isPublished}
-                                onLabel={t('visible')}
-                                offLabel={t('hidden')}
+                            <VisibilitySwitch
+                                published={row.isPublished}
+                                href={row.visibilityUrl}
                             />
                         </DataCell>
                         <ActionCell>
@@ -84,6 +85,11 @@ export default function IndicatorIndex({
                                 kind="edit"
                                 href={row.editUrl}
                                 label={t('edit')}
+                            />
+                            <RowAction
+                                kind="delete"
+                                href={row.deleteUrl}
+                                label={t('delete')}
                             />
                         </ActionCell>
                     </DataRow>

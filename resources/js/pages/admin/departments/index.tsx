@@ -19,6 +19,7 @@ type Row = {
     staffCount: number;
     showUrl: string;
     editUrl: string;
+    deleteUrl: string;
 };
 
 export default function DepartmentIndex({
@@ -73,6 +74,11 @@ export default function DepartmentIndex({
                                 kind="edit"
                                 href={department.editUrl}
                                 label={t('edit')}
+                            />
+                            <RowAction
+                                kind="delete"
+                                href={department.deleteUrl}
+                                label={t('delete')}
                             />
                         </ActionCell>
                     </DataRow>

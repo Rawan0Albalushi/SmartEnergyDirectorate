@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\PublishedNewsController;
 use App\Http\Controllers\Admin\SectorController as AdminSectorController;
 use App\Http\Controllers\Admin\SiteMediaController;
 use App\Http\Controllers\Admin\StaffMemberController;
+use App\Http\Controllers\Admin\VisibilityController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\Site\AchievementController;
 use App\Http\Controllers\Site\DepartmentController;
@@ -70,8 +71,14 @@ Route::prefix('{locale}')
             Route::put('sectors/{sector}', [AdminSectorController::class, 'update'])->name('sectors.update');
 
             Route::resource('indicators', AdminIndicatorController::class);
+            Route::patch('indicators/{indicator}/visibility', [VisibilityController::class, 'updateIndicator'])
+                ->name('indicators.visibility.update');
             Route::resource('projects', AdminProjectController::class);
+            Route::patch('projects/{project}/visibility', [VisibilityController::class, 'updateProject'])
+                ->name('projects.visibility.update');
             Route::resource('achievements', AdminAchievementController::class);
+            Route::patch('achievements/{achievement}/visibility', [VisibilityController::class, 'updateAchievement'])
+                ->name('achievements.visibility.update');
             Route::resource('news', NewsArticleController::class)
                 ->parameters(['news' => 'newsArticle']);
             Route::post('news/{newsArticle}/publication', [PublishedNewsController::class, 'store'])
@@ -84,6 +91,8 @@ Route::prefix('{locale}')
             Route::resource('departments', AdminDepartmentController::class);
             Route::resource('staff', StaffMemberController::class)
                 ->parameters(['staff' => 'staffMember']);
+            Route::patch('staff/{staffMember}/visibility', [VisibilityController::class, 'updateStaff'])
+                ->name('staff.visibility.update');
         });
     });
 

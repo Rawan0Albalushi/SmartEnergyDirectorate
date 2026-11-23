@@ -51,6 +51,10 @@ class NewsArticleController extends Controller
                     'locale' => app()->getLocale(),
                     'newsArticle' => $article,
                 ]),
+                'deleteUrl' => route('admin.news.destroy', [
+                    'locale' => app()->getLocale(),
+                    'newsArticle' => $article,
+                ]),
                 'publishUrl' => route('admin.news.publication.store', [
                     'locale' => app()->getLocale(),
                     'newsArticle' => $article,

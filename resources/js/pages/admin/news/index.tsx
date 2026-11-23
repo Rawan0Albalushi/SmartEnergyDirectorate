@@ -25,6 +25,7 @@ type Row = {
     sourceName: string | null;
     showUrl: string;
     editUrl: string;
+    deleteUrl: string;
     publishUrl: string;
     rejectUrl: string;
 };
@@ -127,6 +128,11 @@ export default function NewsIndex({
                                 kind="edit"
                                 href={article.editUrl}
                                 label={t('edit')}
+                            />
+                            <RowAction
+                                kind="delete"
+                                href={article.deleteUrl}
+                                label={t('delete')}
                             />
                         </ActionCell>
                     </DataRow>

@@ -32,12 +32,20 @@ class ProjectController extends Controller
                 'year' => $project->year,
                 'status' => $project->status->value,
                 'isPublished' => $project->is_published,
+                'visibilityUrl' => route('admin.projects.visibility.update', [
+                    'locale' => app()->getLocale(),
+                    'project' => $project,
+                ]),
                 'sector' => $project->sector?->localized('name') ?? '',
                 'showUrl' => route('admin.projects.show', [
                     'locale' => app()->getLocale(),
                     'project' => $project,
                 ]),
                 'editUrl' => route('admin.projects.edit', [
+                    'locale' => app()->getLocale(),
+                    'project' => $project,
+                ]),
+                'deleteUrl' => route('admin.projects.destroy', [
                     'locale' => app()->getLocale(),
                     'project' => $project,
                 ]),

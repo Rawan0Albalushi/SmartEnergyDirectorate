@@ -30,12 +30,20 @@ class IndicatorController extends Controller
                 'unit' => $indicator->localized('unit'),
                 'period' => $indicator->period_label,
                 'isPublished' => $indicator->is_published,
+                'visibilityUrl' => route('admin.indicators.visibility.update', [
+                    'locale' => app()->getLocale(),
+                    'indicator' => $indicator,
+                ]),
                 'sector' => $indicator->sector?->localized('name') ?? '',
                 'showUrl' => route('admin.indicators.show', [
                     'locale' => app()->getLocale(),
                     'indicator' => $indicator,
                 ]),
                 'editUrl' => route('admin.indicators.edit', [
+                    'locale' => app()->getLocale(),
+                    'indicator' => $indicator,
+                ]),
+                'deleteUrl' => route('admin.indicators.destroy', [
                     'locale' => app()->getLocale(),
                     'indicator' => $indicator,
                 ]),

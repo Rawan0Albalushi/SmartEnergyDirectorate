@@ -35,6 +35,10 @@ class NewsSourceController extends Controller
                         'locale' => app()->getLocale(),
                         'newsSource' => $source,
                     ]),
+                    'deleteUrl' => route('admin.sources.destroy', [
+                        'locale' => app()->getLocale(),
+                        'newsSource' => $source,
+                    ]),
                 ])
                 ->values(),
         ]);

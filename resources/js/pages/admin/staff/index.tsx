@@ -8,7 +8,7 @@ import {
     PageIntro,
     PrimaryLink,
     RowAction,
-    StatusText,
+    VisibilitySwitch,
 } from '@/components/admin/chrome';
 import { Pager } from '@/components/public/pager';
 import { label, useI18n } from '@/lib/i18n';
@@ -21,8 +21,10 @@ type Row = {
     department: string;
     roster: string;
     isPublished: boolean;
+    visibilityUrl: string;
     showUrl: string;
     editUrl: string;
+    deleteUrl: string;
 };
 
 export default function StaffIndex({
@@ -67,10 +69,9 @@ export default function StaffIndex({
                         <DataCell>{member.department || '—'}</DataCell>
                         <DataCell>{label(locale, member.roster)}</DataCell>
                         <DataCell>
-                            <StatusText
-                                on={member.isPublished}
-                                onLabel={t('visible')}
-                                offLabel={t('hidden')}
+                            <VisibilitySwitch
+                                published={member.isPublished}
+                                href={member.visibilityUrl}
                             />
                         </DataCell>
                         <ActionCell>
@@ -83,6 +84,11 @@ export default function StaffIndex({
                                 kind="edit"
                                 href={member.editUrl}
                                 label={t('edit')}
+                            />
+                            <RowAction
+                                kind="delete"
+                                href={member.deleteUrl}
+                                label={t('delete')}
                             />
                         </ActionCell>
                     </DataRow>
