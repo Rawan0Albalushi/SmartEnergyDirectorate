@@ -143,11 +143,18 @@
     }
 
     html {
-        scroll-padding-top: 7rem;
+        scroll-padding-top: calc(env(safe-area-inset-top) + 5.75rem);
+        overflow-x: clip;
     }
 
     body {
         @apply bg-background text-foreground;
+        overflow-x: clip;
+    }
+
+    a,
+    button {
+        touch-action: manipulation;
     }
 
     :focus-visible {
@@ -330,7 +337,7 @@ html[dir='rtl'] .news-marquee {
     isolation: isolate;
     display: block;
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 5 / 4;
     overflow: hidden;
     border-radius: 1rem;
     background: #eff5f1;
@@ -429,6 +436,72 @@ html[dir='rtl'] .news-marquee {
 .portrait-card:focus-visible .portrait-card__text {
     opacity: 1;
     translate: 0 0;
+}
+
+@media (min-width: 40rem) {
+    .portrait-card {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+.chip-rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@media (max-width: 39.99rem) {
+    .chip-rail {
+        flex-wrap: nowrap;
+        margin-inline: -1rem;
+        padding-inline: 1rem;
+        padding-block: 0.25rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 1rem;
+        scrollbar-width: none;
+    }
+
+    .chip-rail::-webkit-scrollbar {
+        display: none;
+    }
+
+    .chip-rail > * {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+    }
+
+    .portrait-card__head,
+    .portrait-card__text {
+        padding: 1rem;
+    }
+
+    .portrait-card__title {
+        font-size: 1.25rem;
+    }
+
+    .portrait-card__text {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.875rem;
+    }
+
+    .field-photo {
+        height: min(42vh, 20rem);
+        min-height: 13rem;
+    }
+
+    .field-scrim {
+        height: 72%;
+        padding: 0 1rem 1.25rem;
+    }
+
+    .person-card {
+        aspect-ratio: 1 / 1;
+    }
 }
 
 @media (hover: none) {

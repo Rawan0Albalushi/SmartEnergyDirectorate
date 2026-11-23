@@ -27,7 +27,7 @@ export default function NewsIndex({
             <Head title={t('news')} />
             <PageIntro title={t('news')} lede={t('newsIntro')} />
             <PageBody>
-                <nav className="flex flex-wrap gap-2" aria-label={t('filters')}>
+                <nav className="chip-rail" aria-label={t('filters')}>
                     <FilterPill
                         href={`/${locale}/news`}
                         current={activeScope === null}
@@ -98,7 +98,7 @@ export default function NewsIndex({
                                         href={`/${locale}/news/${article.slug}`}
                                         className="group grid gap-4 sm:grid-cols-[minmax(0,17.5rem)_minmax(0,1fr)] sm:items-center sm:gap-6"
                                     >
-                                        <span className="relative block h-52 overflow-hidden rounded-2xl bg-[#e7eeea] sm:h-44">
+                                        <span className="relative block h-44 overflow-hidden rounded-2xl bg-[#e7eeea]">
                                             <NewsPhoto article={article} />
                                         </span>
                                         <span className="min-w-0">

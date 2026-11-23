@@ -56,7 +56,7 @@ export function HomeIndicators({
 
             {sectors.length > 0 ? (
                 <div
-                    className="mt-8 flex flex-wrap gap-2"
+                    className="chip-rail mt-8"
                     role="tablist"
                     aria-label={t('sectors')}
                 >
@@ -101,7 +101,7 @@ export function HomeIndicators({
                     </p>
                 ) : (
                     <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-                        <ul className="grid h-full grid-cols-2 gap-4 lg:grid-cols-4">
+                        <ul className="grid h-full grid-cols-1 gap-3 min-[30rem]:grid-cols-2 min-[30rem]:gap-4 lg:grid-cols-4">
                             {rows.map((indicator, index) => (
                                 <ReadingCard
                                     key={indicator.id}
@@ -182,7 +182,7 @@ function ReadingCard({
     const Icon = readingIcon(indicator.unit, indicator.sector?.slug ?? '');
 
     return (
-        <li className="flex h-full min-h-40 flex-col items-center justify-center rounded-[1.35rem] bg-white px-3 py-5 text-center shadow-[0_10px_28px_rgba(18,36,51,0.05)]">
+        <li className="flex h-full min-h-36 min-w-0 flex-col items-center justify-center rounded-[1.35rem] bg-white px-4 py-5 text-center shadow-[0_10px_28px_rgba(18,36,51,0.05)] sm:min-h-40 sm:px-3">
             <span
                 className={cn(
                     'grid size-12 place-items-center rounded-2xl',
@@ -194,7 +194,7 @@ function ReadingCard({
             </span>
             <p
                 className={cn(
-                    'mt-3 text-3xl font-semibold tracking-tight tabular-nums',
+                    'mt-3 max-w-full text-[1.75rem] leading-none font-semibold tracking-tight break-words tabular-nums sm:text-3xl',
                     tone.ink,
                 )}
             >
@@ -203,7 +203,7 @@ function ReadingCard({
                     {indicator.unit}
                 </span>
             </p>
-            <p className="mt-1.5 text-sm leading-6 text-[#5c6f68]">
+            <p className="mt-1.5 text-sm leading-6 text-balance text-[#5c6f68]">
                 {indicator.name}
             </p>
         </li>
@@ -224,7 +224,7 @@ function StageCard({
     action: string;
 }) {
     return (
-        <article className="relative flex h-full min-h-72 flex-col overflow-hidden rounded-[1.6rem] bg-deep text-white max-lg:order-first">
+        <article className="relative flex h-full min-h-56 flex-col overflow-hidden rounded-[1.6rem] bg-deep text-white lg:min-h-72">
             <FieldPhoto
                 src={featured?.imageUrl}
                 slug={featured?.slug ?? 'renewable'}

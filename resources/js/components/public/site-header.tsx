@@ -28,6 +28,19 @@ export function SiteHeader() {
             return;
         }
 
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        return () => {
+            document.body.style.overflow = previous;
+        };
+    }, [open]);
+
+    useEffect(() => {
+        if (!open) {
+            return;
+        }
+
         function onKey(event: KeyboardEvent) {
             if (event.key === 'Escape') {
                 setOpen(false);
@@ -40,7 +53,7 @@ export function SiteHeader() {
     }, [open]);
 
     return (
-        <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4 lg:px-6">
+        <header className="fixed inset-x-0 top-0 z-40 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:ps-4 sm:pe-4 lg:ps-6 lg:pe-6">
             <div className="mx-auto max-w-6xl rounded-[1.25rem] border border-white/70 bg-paper/95 shadow-[0_12px_32px_-20px_rgba(12,46,42,0.65)] backdrop-blur-md supports-[backdrop-filter]:bg-paper/80">
                 <div className="flex items-center gap-2 px-3 py-2 sm:px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4">
                     <Link
@@ -48,7 +61,7 @@ export function SiteHeader() {
                         className="flex min-h-11 min-w-0 items-center gap-3 overflow-hidden"
                     >
                         <Mark className="size-9 shrink-0" />
-                        <span className="min-w-0 text-sm leading-5 font-medium text-ink sm:truncate sm:text-base">
+                        <span className="truncate text-sm leading-5 font-medium text-ink sm:text-base">
                             {t('siteName')}
                         </span>
                     </Link>
@@ -84,11 +97,29 @@ export function SiteHeader() {
                             </span>
                             <span
                                 aria-hidden="true"
-                                className="flex w-4 flex-col gap-1"
+                                className="relative block h-3 w-4"
                             >
-                                <span className="h-px bg-ink" />
-                                <span className="h-px bg-ink" />
-                                <span className="h-px bg-ink" />
+                                <span
+                                    className={
+                                        open
+                                            ? 'absolute inset-x-0 top-1.5 h-px rotate-45 bg-ink'
+                                            : 'absolute inset-x-0 top-0 h-px bg-ink'
+                                    }
+                                />
+                                <span
+                                    className={
+                                        open
+                                            ? 'absolute inset-x-0 top-1.5 h-px bg-ink opacity-0'
+                                            : 'absolute inset-x-0 top-1.5 h-px bg-ink'
+                                    }
+                                />
+                                <span
+                                    className={
+                                        open
+                                            ? 'absolute inset-x-0 top-1.5 h-px -rotate-45 bg-ink'
+                                            : 'absolute inset-x-0 top-3 h-px bg-ink'
+                                    }
+                                />
                             </span>
                         </button>
                     </div>
@@ -96,7 +127,7 @@ export function SiteHeader() {
                 {open ? (
                     <nav
                         id="site-menu"
-                        className="border-t border-line/80 px-3 py-1 sm:px-4 lg:hidden"
+                        className="max-h-[min(70dvh,24rem)] overflow-y-auto border-t border-line/80 px-3 py-1 sm:px-4 lg:hidden"
                         aria-label={t('mainNav')}
                     >
                         {links.map((link) => (

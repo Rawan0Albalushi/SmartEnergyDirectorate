@@ -40,11 +40,11 @@ export default function SectorsIndex({ sectors }: { sectors: SectorRecord[] }) {
                             key={sector.slug}
                             id={sector.slug}
                             aria-labelledby={`sector-${sector.slug}`}
-                            className={`scroll-mt-28 ${index % 2 === 0 ? 'bg-[#f4f7f5]' : 'bg-white'}`}
+                            className={`scroll-mt-[calc(env(safe-area-inset-top)+6.5rem)] ${index % 2 === 0 ? 'bg-[#f4f7f5]' : 'bg-white'}`}
                         >
-                            <div className="mx-auto max-w-[90rem] px-4 py-16 sm:px-6 lg:px-6 lg:py-24">
+                            <div className="mx-auto max-w-[90rem] px-4 py-10 sm:px-6 sm:py-16 lg:px-6 lg:py-24">
                                 <div
-                                    className={`grid items-center gap-10 lg:gap-16 ${flipped ? 'lg:grid-cols-[6fr_5fr]' : 'lg:grid-cols-[5fr_6fr]'}`}
+                                    className={`grid items-center gap-6 sm:gap-10 lg:gap-16 ${flipped ? 'lg:grid-cols-[6fr_5fr]' : 'lg:grid-cols-[5fr_6fr]'}`}
                                 >
                                     <div
                                         className={
@@ -68,7 +68,7 @@ export default function SectorsIndex({ sectors }: { sectors: SectorRecord[] }) {
                                         </p>
                                         <h2
                                             id={`sector-${sector.slug}`}
-                                            className="mt-3 max-w-xl text-3xl font-medium text-balance text-deep sm:text-4xl"
+                                            className="mt-3 max-w-xl text-[1.75rem] leading-tight font-medium text-balance text-deep sm:text-4xl"
                                         >
                                             {sector.name}
                                         </h2>
@@ -106,7 +106,7 @@ function ReadingMark({ indicator }: { indicator: IndicatorReading }) {
     const Icon = readingIcon(indicator.unit);
 
     return (
-        <li className="flex min-h-16 min-w-40 flex-1 items-center gap-2 rounded-xl bg-white px-3 py-2 ring-1 ring-line sm:max-w-56">
+        <li className="flex min-h-16 w-full min-w-0 items-center gap-2 rounded-xl bg-white px-3 py-2 ring-1 ring-line sm:w-auto sm:min-w-40 sm:flex-1 sm:max-w-56">
             <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e7f1ee] text-sea">
                 <Icon className="size-4" aria-hidden="true" />
             </span>
@@ -180,7 +180,7 @@ function SectorFacts({ sector }: { sector: SectorRecord }) {
                             href={`/${locale}/projects/${project.slug}`}
                             className="flex h-full overflow-hidden rounded-2xl bg-white ring-1 ring-line"
                         >
-                            <span className="relative w-28 shrink-0 self-stretch sm:w-40">
+                            <span className="relative w-24 shrink-0 self-stretch sm:w-40">
                                 <FieldPhoto
                                     src={project.imageUrl || sector.imageUrl}
                                     slug={sector.slug}

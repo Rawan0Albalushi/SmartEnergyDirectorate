@@ -72,13 +72,13 @@ function DepartmentBrief({ department }: { department: DepartmentDetail }) {
     return (
         <Sheet>
             <span className="block h-0.5 bg-measure" aria-hidden="true" />
-            <div className="px-6 py-7 sm:px-8 sm:py-8">
+            <div className="px-4 py-6 sm:px-8 sm:py-8">
                 {department.mandate ? (
                     <>
                         <SectionTitle id="department-mandate">
                             {t('mandate')}
                         </SectionTitle>
-                        <p className="mt-4 max-w-[65ch] text-lg leading-9 text-ink">
+                        <p className="mt-4 max-w-[65ch] text-base leading-8 text-ink sm:text-lg sm:leading-9">
                             {department.mandate}
                         </p>
                     </>
@@ -126,7 +126,7 @@ function ContactLink({
                 </span>
                 <span
                     dir="ltr"
-                    className="mt-0.5 block text-sm font-medium text-deep group-hover:underline"
+                    className="mt-0.5 block text-sm font-medium break-all text-deep group-hover:underline"
                 >
                     {value}
                 </span>

@@ -53,7 +53,7 @@ export function PersonGallery({ people }: { people: StaffPublic[] }) {
             </ul>
 
             <Dialog open={open} onOpenChange={setOpen}>
-                <DialogContent className="max-h-[min(92dvh,46rem)] gap-0 overflow-hidden border-line bg-white p-0 sm:max-w-4xl [&>button.absolute]:hidden">
+                <DialogContent className="max-h-[min(92dvh,46rem)] gap-0 overflow-x-hidden overflow-y-auto border-line bg-white p-0 sm:max-w-4xl md:overflow-hidden [&>button.absolute]:hidden">
                     {selected ? (
                         <PersonProfile
                             person={selected}
@@ -117,8 +117,8 @@ function PersonProfile({
                     </span>
                 )}
             </div>
-            <div className="order-2 px-6 py-8 sm:px-10 md:overflow-y-auto">
-                <DialogTitle className="flex items-start gap-3 text-3xl font-medium text-balance text-sea sm:text-4xl">
+            <div className="order-2 px-5 py-6 sm:px-10 md:overflow-y-auto">
+                <DialogTitle className="flex items-start gap-3 text-2xl font-medium text-balance text-sea sm:text-4xl">
                     <span
                         className="mt-1.5 h-8 w-1 shrink-0 rounded-full bg-measure"
                         aria-hidden="true"
@@ -142,7 +142,7 @@ function PersonProfile({
                 ) : null}
                 {person.email ? (
                     <a
-                        className="ms-4 mt-6 inline-flex min-h-11 items-center text-sea"
+                        className="ms-4 mt-6 inline-flex min-h-11 max-w-full items-center break-all text-sea"
                         href={`mailto:${person.email}`}
                     >
                         {person.email}

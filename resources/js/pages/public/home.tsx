@@ -48,7 +48,7 @@ export default function Home({
                     <FieldPhoto horizon priority alt={t('fieldHorizon')} />
                     <span className="field-sun" aria-hidden="true" />
                     <div className="field-scrim">
-                        <p className="w-full max-w-3xl text-center text-xl leading-relaxed text-balance sm:text-2xl">
+                        <p className="w-full max-w-3xl text-center text-lg leading-relaxed text-balance sm:text-2xl">
                             {t('heroLead')}
                         </p>
                     </div>

@@ -26,7 +26,7 @@ export default function ProjectsIndex({
             <Head title={t('projects')} />
             <PageIntro title={t('projects')} lede={t('projectsIntro')} />
             <PageBody>
-                <nav className="flex flex-wrap gap-2" aria-label={t('sectors')}>
+                <nav className="chip-rail" aria-label={t('sectors')}>
                     <FilterPill
                         href={`/${locale}/projects`}
                         current={activeSector === null}

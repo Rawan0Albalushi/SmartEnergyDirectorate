@@ -69,9 +69,9 @@ export function HomeAchievements({
                     {achievements.map((item) => (
                         <li
                             key={item.id}
-                            className="flex flex-col gap-3 rounded-2xl border border-white/80 bg-white p-3 shadow-[0_16px_40px_-24px_rgba(12,46,42,0.65)] sm:flex-row sm:items-center sm:gap-4 sm:p-4"
+                            className="flex items-start gap-3 rounded-2xl border border-white/80 bg-white p-3 shadow-[0_16px_40px_-24px_rgba(12,46,42,0.65)] sm:items-center sm:gap-4 sm:p-4"
                         >
-                            <span className="block h-36 w-full shrink-0 overflow-hidden rounded-xl bg-[#e7eeea] sm:h-28 sm:w-40">
+                            <span className="block size-24 shrink-0 overflow-hidden rounded-xl bg-[#e7eeea] sm:h-28 sm:w-40">
                                 <FieldPhoto
                                     src={item.imageUrl}
                                     slug={item.sector?.slug}
@@ -94,6 +94,12 @@ export function HomeAchievements({
                                 <span className="mt-1 line-clamp-2 text-sm leading-6 text-[#3E534C]">
                                     {item.summary}
                                 </span>
+                                {item.sector ? (
+                                    <SectorMark
+                                        sector={item.sector}
+                                        className="mt-3 inline-flex sm:hidden"
+                                    />
+                                ) : null}
                                 <Link
                                     href={`/${locale}/achievements`}
                                     aria-label={`${t('readMore')}: ${item.title}`}
@@ -107,7 +113,10 @@ export function HomeAchievements({
                                 </Link>
                             </span>
                             {item.sector ? (
-                                <SectorMark sector={item.sector} />
+                                <SectorMark
+                                    sector={item.sector}
+                                    className="hidden sm:inline-flex"
+                                />
                             ) : null}
                         </li>
                     ))}
@@ -117,11 +126,19 @@ export function HomeAchievements({
     );
 }
 
-function SectorMark({ sector }: { sector: SectorLink }) {
+function SectorMark({
+    sector,
+    className = '',
+}: {
+    sector: SectorLink;
+    className?: string;
+}) {
     const Icon = sectorIcons[sector.slug] ?? Award;
 
     return (
-        <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#e7f1ee] px-3 py-2 text-xs leading-5 text-deep sm:max-w-32 sm:flex-col sm:rounded-2xl sm:px-3 sm:py-3 sm:text-center">
+        <span
+            className={`w-fit shrink-0 items-center gap-2 rounded-full bg-[#e7f1ee] px-3 py-2 text-xs leading-5 text-deep sm:max-w-32 sm:flex-col sm:rounded-2xl sm:px-3 sm:py-3 sm:text-center ${className}`}
+        >
             <Icon className="size-4" aria-hidden="true" />
             {sector.name}
         </span>

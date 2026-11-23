@@ -46,7 +46,7 @@ export function ProjectCard({
                     className={`h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${crops[index % crops.length]}`}
                 />
             </span>
-            <span className="flex flex-1 flex-col px-6 py-6">
+            <span className="flex flex-1 flex-col px-4 py-5 sm:px-6 sm:py-6">
                 {project.sector ? (
                     <span className="text-xs font-semibold text-sea">
                         {project.sector.name}
@@ -80,7 +80,7 @@ export function ProjectMoreTile({
     return (
         <Link
             href={href}
-            className="group relative flex h-full min-h-72 flex-col items-center justify-center overflow-hidden rounded-xl text-center text-white"
+            className="group relative flex h-full min-h-52 flex-col items-center justify-center overflow-hidden rounded-xl text-center text-white sm:min-h-72"
         >
             <FieldPhoto
                 horizon

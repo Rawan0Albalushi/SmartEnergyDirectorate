@@ -23,7 +23,7 @@ export function HomeDigest({ news }: { news: NewsSummary[] }) {
             className="mx-auto max-w-[90rem] px-4 py-10 sm:px-6 lg:px-6 lg:py-14"
             aria-labelledby="home-news"
         >
-            <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                 <SectionHeading
                     id="home-news"
                     title={t('newsHeading')}
@@ -138,7 +138,10 @@ function NewsStrip({
 
     const loopPx = news.length * (fitted + gapPx);
     const marquee =
-        news.length > 3 && width > 0 && loopPx > width && !reduceMotion;
+        width >= 1024 &&
+        news.length > 3 &&
+        loopPx > width &&
+        !reduceMotion;
 
     function go(next: number) {
         setPage(Math.min(Math.max(next, 0), pages - 1));
@@ -267,7 +270,7 @@ function NewsStrip({
                 </ul>
             </div>
             {!marquee && pages > 1 ? (
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                <div className="mt-6 flex items-center justify-center gap-2">
                     <StripButton
                         label={previousLabel}
                         disabled={current === 0}
@@ -275,11 +278,16 @@ function NewsStrip({
                     >
                         <PreviousIcon className="size-4" aria-hidden="true" />
                     </StripButton>
-                    <div
-                        className="flex items-center gap-2"
-                        role="group"
-                        aria-label={label}
-                    >
+                    {pages > 6 ? (
+                        <span className="min-w-14 text-center text-sm text-[#3E534C] tabular-nums">
+                            {current + 1} / {pages}
+                        </span>
+                    ) : (
+                        <div
+                            className="flex items-center gap-2"
+                            role="group"
+                            aria-label={label}
+                        >
                         {Array.from({ length: pages }, (_, index) => (
                             <button
                                 key={index}
@@ -301,6 +309,7 @@ function NewsStrip({
                             </button>
                         ))}
                     </div>
+                    )}
                     <StripButton
                         label={nextLabel}
                         disabled={current === pages - 1}

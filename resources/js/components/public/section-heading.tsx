@@ -19,7 +19,7 @@ export function SectionHeading({
             <h2
                 id={id}
                 className={cn(
-                    'flex items-start gap-3 text-3xl font-medium text-balance sm:text-4xl',
+                    'flex items-start gap-3 text-[1.65rem] leading-snug font-medium text-balance sm:text-4xl',
                     dark ? 'text-[#F4F7F5]' : 'text-deep',
                 )}
             >

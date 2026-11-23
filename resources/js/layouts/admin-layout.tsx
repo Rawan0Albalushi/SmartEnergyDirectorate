@@ -58,7 +58,7 @@ export default function AdminLayout({
     return (
         <div className="min-h-dvh bg-paper text-ink lg:grid lg:h-dvh lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:overflow-hidden">
             <LocaleDocument locale={locale} />
-            <header className="admin-night sticky top-0 z-30 flex items-center gap-3 bg-deep px-4 text-white lg:hidden">
+            <header className="admin-night sticky top-0 z-30 flex items-center gap-3 bg-deep px-4 pt-[env(safe-area-inset-top)] text-white lg:hidden">
                 <Link
                     href={base}
                     className="inline-flex min-h-14 min-w-0 flex-1 items-center gap-3"

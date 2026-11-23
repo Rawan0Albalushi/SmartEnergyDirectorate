@@ -10,9 +10,9 @@ export function PageIntro({
     children?: ReactNode;
 }) {
     return (
-        <header className="page-hero overflow-hidden rounded-b-[2.75rem] text-[#F4F7F5] sm:rounded-b-[3.5rem]">
-            <div className="mx-auto max-w-[90rem] px-4 pt-32 pb-10 sm:px-6 sm:pt-36 sm:pb-14 lg:px-6">
-                <h1 className="flex max-w-4xl items-start gap-3 text-3xl font-medium text-balance sm:text-4xl">
+        <header className="page-hero overflow-hidden rounded-b-[1.75rem] text-[#F4F7F5] sm:rounded-b-[3.5rem]">
+            <div className="mx-auto max-w-[90rem] px-4 pt-[calc(env(safe-area-inset-top)+6.25rem)] pb-8 sm:px-6 sm:pt-36 sm:pb-14 lg:px-6">
+                <h1 className="flex max-w-4xl items-start gap-3 text-[1.75rem] leading-tight font-medium text-balance sm:text-4xl">
                     <span
                         className="mt-1.5 h-7 w-1 shrink-0 rounded-full bg-measure"
                         aria-hidden="true"

@@ -39,7 +39,7 @@ export function HomeProjects({
 
             {available.length > 0 ? (
                 <div
-                    className="mt-8 flex flex-wrap gap-2"
+                    className="chip-rail mt-8"
                     role="group"
                     aria-label={t('sectors')}
                 >

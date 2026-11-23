@@ -18,7 +18,7 @@ export function SiteFooter() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="mt-10 bg-deep text-[#F4F7F5] lg:mt-14">
+        <footer className="mt-10 bg-deep pb-[env(safe-area-inset-bottom)] text-[#F4F7F5] lg:mt-14">
             <div className="h-[3px] bg-measure" />
             <div className="mx-auto max-w-[90rem] px-4 py-10 sm:px-6 lg:px-6 lg:py-12">
                 <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
@@ -33,7 +33,7 @@ export function SiteFooter() {
                     </Link>
                     <nav
                         aria-label={t('footerNav')}
-                        className="grid w-max max-w-full grid-cols-[max-content_max-content] gap-x-8 self-start sm:grid-cols-[max-content_max-content_max-content] lg:flex lg:w-auto lg:max-w-xl lg:flex-wrap lg:justify-end lg:gap-x-0 lg:self-auto"
+                        className="grid w-full grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3 lg:flex lg:w-auto lg:max-w-xl lg:flex-wrap lg:justify-end lg:gap-x-0"
                     >
                         {links.map((link) => {
                             const current = isCurrent(path, locale, link.path);
@@ -43,7 +43,7 @@ export function SiteFooter() {
                                     key={link.key}
                                     href={`/${locale}${link.path}`}
                                     aria-current={current ? 'page' : undefined}
-                                    className="group inline-flex min-h-11 items-center text-sm focus-visible:outline-[#F6E2B8] lg:px-2.5"
+                                    className="group inline-flex min-h-11 min-w-0 items-center text-sm focus-visible:outline-[#F6E2B8] lg:px-2.5"
                                 >
                                     <span
                                         className={

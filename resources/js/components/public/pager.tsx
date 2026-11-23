@@ -12,7 +12,7 @@ export function Pager({ page }: { page: PageMeta }) {
 
     return (
         <nav
-            className="mt-6 flex items-center justify-between gap-4"
+            className="mt-6 flex flex-wrap items-center justify-between gap-3"
             aria-label={t('pagination')}
         >
             <PageStep href={page.previous} direction="previous">
@@ -38,8 +38,8 @@ function PageStep({
     children: string;
 }) {
     const className = href
-        ? 'inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm text-ink hover:bg-[#f4f7f5]'
-        : 'inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm text-[#3E534C] opacity-40';
+        ? 'inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-3 text-sm text-ink hover:bg-[#f4f7f5] sm:px-4'
+        : 'inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-3 text-sm text-[#3E534C] opacity-40 sm:px-4';
     const icon = (
         <ArrowLeft
             className={
